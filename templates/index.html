@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form class="row g-2 mb-4" method="get">
+  <div class="col-sm-4">
+    <input type="text" name="q" class="form-control" placeholder="Search by name or department" value="{{ q }}">
+  </div>
+  <div class="col-sm-3">
+    <input type="text" name="department" class="form-control" placeholder="Filter by department" value="{{ department }}">
+  </div>
+  <div class="col-sm-2">
+    <button type="submit" class="btn btn-secondary w-100">Search</button>
+  </div>
+</form>
+
+<div class="row">
+  {% for e in employees %}
+  <div class="col-sm-4 mb-4">
+    <div class="card h-100">
+      <img src="{{ e.photo_url or 'https://placehold.co/300x200?text=No+Photo' }}" class="card-img-top" alt="{{ e.full_name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ e.full_name }}</h5>
+        <p class="card-text">
+          {{ e.department }}<br>
+          Ext: {{ e.phone_extension or "-" }}
+        </p>
+        <a href="{{ url_for('edit_employee', employee_id=e.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+        <form action="{{ url_for('delete_employee', employee_id=e.id) }}" method="post" class="d-inline">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>No employees found.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}
